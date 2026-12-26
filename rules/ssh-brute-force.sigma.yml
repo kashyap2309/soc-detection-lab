@@ -1,0 +1,45 @@
+# Not converted or tested yet. The working rule is the Kibana one in ssh-brute-force.md.
+title: Failed SSH Login
+id: 3f0c1f0e-7a55-4d0c-9d5b-2b8a6f0e4c11
+name: failed_ssh_login
+status: experimental
+description: One failed SSH login, using the field names Filebeat's system module creates.
+author: Kashyap Patel
+date: 2026-12-26
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    event.dataset: system.auth
+    event.action: ssh_login
+    event.outcome: failure
+  condition: selection
+level: informational
+---
+title: SSH Brute Force From One Address
+id: 8b6a4d52-1c3e-4f7b-a0d9-5e2c7f9b1a34
+status: experimental
+description: Five or more failed SSH logins from the same source address within 6 minutes.
+author: Kashyap Patel
+date: 2026-12-26
+references:
+  - https://attack.mitre.org/techniques/T1110/001/
+correlation:
+  type: event_count
+  rules:
+    - failed_ssh_login
+  group-by:
+    - source.ip
+  timespan: 6m
+  condition:
+    gte: 5
+falsepositives:
+  - A person who forgot their password
+  - A script or backup job with an old password
+  - Many users behind one shared address
+  - Approved security scans
+level: medium
+tags:
+  - attack.credential-access
+  - attack.t1110.001

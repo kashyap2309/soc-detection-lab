@@ -1,4 +1,4 @@
-# Project status (last updated: Dec 25, 2026)
+# Project status (last updated: Dec 26, 2026)
 
 ## Done
 - Private GitHub repo created: kashyap2309/soc-detection-lab
@@ -13,18 +13,22 @@
 - auditd running with 11 lab rules (keys: identity, privilege, persistence, commands)
 - Audit, login and system logs reach Elastic; a test `whoami` command was found in Kibana
 - Setup guide: docs/elastic-setup.md. Settings copies: configs/
+- All four services came back by themselves after a VM restart (checked Dec 26, 2026)
+- Scenario 1, brute-force logins: test, rule, alert, investigation and report done (reports/01-ssh-brute-force.md)
+- Kibana rule "SSH brute-force: many failed logins from one address" is enabled and made an alert in testing
 
 ## How to open Kibana
 - Start soc-ubuntu in UTM, then on the Mac run: ssh -L 5601:localhost:5601 kashyap@192.168.64.2
 - Keep that window open and go to http://localhost:5601 (user: elastic, password is in Kashyap's own notes)
 
 ## Next
-- Scenario 1: brute-force logins
+- Finish scenario 1: delete the throwaway account `labuser` from soc-ubuntu
+- Then the next scenario, in a new chat
 - Keep Ubuntu on 24.04 (do not run do-release-upgrade)
 
 ## Not checked yet
-- That all four services come back by themselves after a VM restart (they are set to)
-- That detection rules and alerts work in Kibana
+- The Sigma version of the brute-force rule has not been converted or tested
+- The Kibana rule has not been exported to a file, so it exists only on the VM (its settings are in rules/)
 - No VM snapshot or copy has been made since the Elastic install
 
 ## Decisions
@@ -33,4 +37,4 @@
 - The unused soc-windows VM and the Windows installer have been removed
 
 ## Not started
-- Detections, reports, demo
+- The other scenarios, demo
