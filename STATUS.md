@@ -15,20 +15,20 @@
 - Setup guide: docs/elastic-setup.md. Settings copies: configs/
 - All four services came back by themselves after a VM restart (checked Dec 26, 2026)
 - Scenario 1, brute-force logins: test, rule, alert, investigation and report done (reports/01-ssh-brute-force.md)
-- Kibana rule "SSH brute-force: many failed logins from one address" is enabled and made an alert in testing
+- Kibana rule "SSH brute-force: many failed logins from one address" is enabled and made an alert in testing. Exported to rules/ssh-brute-force.kibana.ndjson
+- Throwaway account `labuser` deleted from soc-ubuntu after the test (reported by Kashyap)
 
 ## How to open Kibana
 - Start soc-ubuntu in UTM, then on the Mac run: ssh -L 5601:localhost:5601 kashyap@192.168.64.2
 - Keep that window open and go to http://localhost:5601 (user: elastic, password is in Kashyap's own notes)
 
 ## Next
-- Finish scenario 1: delete the throwaway account `labuser` from soc-ubuntu
-- Then the next scenario, in a new chat
+- Scenario 2: privilege escalation, in a new chat
+- At the end of the project: a plain-language interview guide that explains the whole lab (Kashyap asked for this on Dec 26, 2026)
 - Keep Ubuntu on 24.04 (do not run do-release-upgrade)
 
 ## Not checked yet
 - The Sigma version of the brute-force rule has not been converted or tested
-- The Kibana rule has not been exported to a file, so it exists only on the VM (its settings are in rules/)
 - No VM snapshot or copy has been made since the Elastic install
 
 ## Decisions

@@ -22,4 +22,6 @@
 ## Test result
 Tested on Dec 26, 2026 with `scripts/bruteforce-test.sh`: 10 failed logins made 1 alert.
 
+The exported Kibana rule is in `ssh-brute-force.kibana.ndjson`. It can be imported on the Detection rules page.
+
 The Sigma version is in `ssh-brute-force.sigma.yml`. It has not been converted or tested.
