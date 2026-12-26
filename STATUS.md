@@ -24,6 +24,7 @@
 
 ## Next
 - Scenario 2: privilege escalation, in a new chat
+- Scenario 3: suspicious Bash commands, in its own chat after that
 - At the end of the project: a plain-language interview guide that explains the whole lab (Kashyap asked for this on Dec 26, 2026)
 - Keep Ubuntu on 24.04 (do not run do-release-upgrade)
 
@@ -33,7 +34,7 @@
 
 ## Decisions
 - Ubuntu only for now (decided Dec 25, 2026). Windows, Sysmon and the PowerShell scenario are out of this project; maybe a separate project later
-- Suggested replacement for the PowerShell scenario: suspicious Bash commands (not confirmed yet)
+- Suspicious Bash commands replaces the PowerShell scenario (confirmed Dec 26, 2026)
 - The unused soc-windows VM and the Windows installer have been removed
 
 ## Not started
