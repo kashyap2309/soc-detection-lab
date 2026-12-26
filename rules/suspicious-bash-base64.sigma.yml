@@ -1,0 +1,62 @@
+# Not converted or tested yet. The working rule is the Kibana one in suspicious-bash-base64.md.
+title: Base64 Program Started By A Logged-In User
+id: 3f0b9d52-7a16-4c8e-b2d4-6e91c05a7f38
+name: base64_started
+status: experimental
+description: The base64 program was started by a logged-in user. Uses the field names Filebeat's auditd module creates.
+author: Kashyap Patel
+date: 2026-12-26
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection:
+    event.dataset: auditd.log
+    process.executable: /usr/bin/base64
+  condition: selection
+level: informational
+---
+title: Shell Started By A Logged-In User
+id: 8c47e1fa-25d3-4b90-9e6b-d10f3a82c675
+name: shell_started
+status: experimental
+description: A shell was started by a logged-in user.
+author: Kashyap Patel
+date: 2026-12-26
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection:
+    event.dataset: auditd.log
+    process.executable:
+      - /usr/bin/dash
+      - /usr/bin/bash
+  condition: selection
+level: informational
+---
+title: Base64 Text Decoded Into A Shell
+id: b65a20d9-e384-4f17-8c09-47f2d9b13e60
+status: experimental
+description: base64 and a shell were started by the same parent process within 2 seconds, in any order.
+author: Kashyap Patel
+date: 2026-12-26
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+  - https://attack.mitre.org/techniques/T1140/
+correlation:
+  type: temporal
+  rules:
+    - base64_started
+    - shell_started
+  group-by:
+    - process.parent.pid
+  timespan: 2s
+falsepositives:
+  - Install or admin scripts that decode a built-in script and run it
+  - A script that uses base64 for data and starts a shell at about the same time
+level: medium
+tags:
+  - attack.execution
+  - attack.t1059.004
+  - attack.t1140

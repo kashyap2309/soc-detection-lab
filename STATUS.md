@@ -21,19 +21,22 @@
 - Scenario 2, privilege escalation: test, rule, alert, investigation and report done (reports/02-privilege-escalation.md)
 - Kibana rule "Privilege escalation: root shell started by find, vim or awk" is enabled and made 1 High alert in testing. Exported to rules/privesc-root-shell.kibana.ndjson
 - `labuser` and its weak sudo rule deleted from soc-ubuntu after the test (checked from the command output)
+- Scenario 3, suspicious Bash commands: test, rule, alert, investigation and report done (reports/03-suspicious-bash.md)
+- Kibana rule "Suspicious Bash: Base64 text decoded into a shell" is enabled and made 1 Medium alert in testing, with no duplicates. Exported to rules/suspicious-bash-base64.kibana.ndjson
 
 ## How to open Kibana
 - Start soc-ubuntu in UTM, then on the Mac run: ssh -L 5601:localhost:5601 kashyap@192.168.64.2
 - Keep that window open and go to http://localhost:5601 (user: elastic, password is in Kashyap's own notes)
 
 ## Next
-- Scenario 3: suspicious Bash commands, in a new chat
+- Scenario 4: suspicious account creation, in a new chat
 - At the end of the project: a plain-language interview guide that explains the whole lab (Kashyap asked for this on Dec 26, 2026)
 - Keep Ubuntu on 24.04 (do not run do-release-upgrade)
 
 ## Not checked yet
-- The Sigma versions of both rules have not been converted or tested
+- The Sigma versions of all three rules have not been converted or tested
 - The privilege escalation rule was tested with `find` only, not `vim` or `awk`
+- The suspicious Bash rule was tested with `bash` only, not `dash`
 - The VM backup copy matches the original but has not been test-started. It is on the same Mac disk
 
 ## Decisions

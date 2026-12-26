@@ -1,0 +1,8 @@
+2026-12-26T19:24:27.102796+00:00 soc-ubuntu sshd[1772]: Accepted password for kashyap from 192.168.64.1 port 49687 ssh2
+2026-12-26T19:24:27.106262+00:00 soc-ubuntu sshd[1772]: pam_unix(sshd:session): session opened for user kashyap(uid=1000) by kashyap(uid=0)
+2026-12-26T19:24:27.118733+00:00 soc-ubuntu systemd-logind[686]: New session 16 of user kashyap.
+2026-12-26T19:24:32.297661+00:00 soc-ubuntu sshd[1829]: Received disconnect from 192.168.64.1 port 49687:11: disconnected by user
+2026-12-26T19:24:32.299601+00:00 soc-ubuntu sshd[1829]: Disconnected from user kashyap 192.168.64.1 port 49687
+2026-12-26T19:24:32.299846+00:00 soc-ubuntu sshd[1772]: pam_unix(sshd:session): session closed for user kashyap
+2026-12-26T19:24:32.301917+00:00 soc-ubuntu systemd-logind[686]: Session 16 logged out. Waiting for processes to exit.
+2026-12-26T19:24:32.302464+00:00 soc-ubuntu systemd-logind[686]: Removed session 16.
