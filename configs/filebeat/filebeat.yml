@@ -1,0 +1,27 @@
+filebeat.modules:
+  - module: auditd
+    log:
+      enabled: true
+      var.paths: ["/var/log/audit/audit.log*"]
+  - module: system
+    auth:
+      enabled: true
+      var.paths: ["/var/log/auth.log*"]
+    syslog:
+      enabled: true
+      var.paths: ["/var/log/syslog*"]
+
+processors:
+  - add_host_metadata: ~
+
+setup.template.settings:
+  index.number_of_replicas: 0
+
+setup.kibana:
+  host: "http://localhost:5601"
+
+output.elasticsearch:
+  hosts: ["https://localhost:9200"]
+  username: "elastic"
+  password: "${ES_PWD}"
+  ssl.certificate_authorities: ["/etc/elasticsearch/certs/http_ca.crt"]
