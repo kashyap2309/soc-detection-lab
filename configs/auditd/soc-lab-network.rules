@@ -1,0 +1,2 @@
+-a always,exit -F arch=b64 -S connect -F saddr_fam=2 -F auid>=1000 -F auid!=unset -k network
+-a always,exit -F arch=b64 -S connect -F saddr_fam=10 -F auid>=1000 -F auid!=unset -k network

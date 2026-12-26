@@ -1,0 +1,28 @@
+2026-12-26T22:10:11.978548+00:00 soc-ubuntu sshd[2282]: Accepted password for kashyap from 192.168.64.1 port 50062 ssh2
+2026-12-26T22:10:11.980463+00:00 soc-ubuntu sshd[2282]: pam_unix(sshd:session): session opened for user kashyap(uid=1000) by kashyap(uid=0)
+2026-12-26T22:10:11.985254+00:00 soc-ubuntu systemd-logind[684]: New session 22 of user kashyap.
+2026-12-26T22:10:12.153798+00:00 soc-ubuntu sshd[2349]: Connection closed by 192.168.64.2 port 60586
+2026-12-26T22:10:12.156203+00:00 soc-ubuntu sshd[2350]: Connection closed by 192.168.64.2 port 60594
+2026-12-26T22:10:12.157781+00:00 soc-ubuntu sshd[2354]: Connection closed by 192.168.64.2 port 60618
+2026-12-26T22:10:12.157894+00:00 soc-ubuntu sshd[2352]: Connection closed by 192.168.64.2 port 60604
+2026-12-26T22:10:12.160014+00:00 soc-ubuntu sshd[2358]: Connection closed by 192.168.64.2 port 60636
+2026-12-26T22:10:12.160663+00:00 soc-ubuntu sshd[2356]: Connection closed by 192.168.64.2 port 60626
+2026-12-26T22:10:12.160805+00:00 soc-ubuntu sshd[2365]: Connection closed by 192.168.64.2 port 60662
+2026-12-26T22:10:12.161712+00:00 soc-ubuntu sshd[2361]: Connection closed by 192.168.64.2 port 60644
+2026-12-26T22:10:12.161808+00:00 soc-ubuntu sshd[2363]: Connection closed by 192.168.64.2 port 60648
+2026-12-26T22:10:12.162094+00:00 soc-ubuntu sshd[2366]: Connection closed by 192.168.64.2 port 60666
+2026-12-26T22:10:12.166931+00:00 soc-ubuntu sshd[2374]: Connection closed by 192.168.64.2 port 60688
+2026-12-26T22:10:12.168177+00:00 soc-ubuntu sshd[2369]: Connection closed by 192.168.64.2 port 60674
+2026-12-26T22:10:12.168449+00:00 soc-ubuntu sshd[2376]: Connection closed by 192.168.64.2 port 60710
+2026-12-26T22:10:12.169266+00:00 soc-ubuntu sshd[2371]: Connection closed by 192.168.64.2 port 60684
+2026-12-26T22:10:12.169436+00:00 soc-ubuntu sshd[2382]: Connection closed by 192.168.64.2 port 60730
+2026-12-26T22:10:12.170801+00:00 soc-ubuntu sshd[2380]: Connection closed by 192.168.64.2 port 60724
+2026-12-26T22:10:12.171150+00:00 soc-ubuntu sshd[2375]: Connection closed by 192.168.64.2 port 60698
+2026-12-26T22:10:12.171808+00:00 soc-ubuntu sshd[2378]: Connection closed by 192.168.64.2 port 60712
+2026-12-26T22:10:12.172116+00:00 soc-ubuntu sshd[2385]: Connection closed by 192.168.64.2 port 60742
+2026-12-26T22:10:12.173887+00:00 soc-ubuntu sshd[2386]: Connection closed by 192.168.64.2 port 60750
+2026-12-26T22:10:17.201473+00:00 soc-ubuntu sshd[2343]: Received disconnect from 192.168.64.1 port 50062:11: disconnected by user
+2026-12-26T22:10:17.203792+00:00 soc-ubuntu sshd[2343]: Disconnected from user kashyap 192.168.64.1 port 50062
+2026-12-26T22:10:17.204038+00:00 soc-ubuntu sshd[2282]: pam_unix(sshd:session): session closed for user kashyap
+2026-12-26T22:10:17.206234+00:00 soc-ubuntu systemd-logind[684]: Session 22 logged out. Waiting for processes to exit.
+2026-12-26T22:10:17.206842+00:00 soc-ubuntu systemd-logind[684]: Removed session 22.

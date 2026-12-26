@@ -26,21 +26,26 @@
 - Scenario 4, suspicious account creation: test, rule, alert, investigation and report done (reports/04-suspicious-account-creation.md)
 - Kibana rule "Suspicious account: new user given admin rights" is enabled and made 1 High alert per test run, with no duplicates. Exported to rules/account-creation-sudo.kibana.ndjson
 - Test accounts `labnormal` and `labadmin` deleted from soc-ubuntu after the test (checked from the command output)
+- Network logging added: 2 more auditd rules (key: network) in configs/auditd/soc-lab-network.rules. They record outgoing connections by logged-in users' programs
+- Scenario 5, unusual network activity: test, rule, alert, investigation and report done (reports/05-unusual-network-activity.md)
+- Kibana rule "Network scan: many ports tried on one address" is enabled and made 1 Medium alert in testing, with no duplicates. Exported to rules/port-scan.kibana.ndjson
 
 ## How to open Kibana
 - Start soc-ubuntu in UTM, then on the Mac run: ssh -L 5601:localhost:5601 kashyap@192.168.64.2
 - Keep that window open and go to http://localhost:5601 (user: elastic, password is in Kashyap's own notes)
 
 ## Next
-- Scenario 5: unusual network activity, in a new chat. The current audit rules do not record network connections, so check what logging it needs first
+- Scenario 6: persistence, in a new chat. The audit rules already watch cron and /etc/systemd/system, but not SSH keys or shell startup files, so check what the chosen test needs first
 - At the end of the project: a plain-language interview guide that explains the whole lab (Kashyap asked for this on Dec 26, 2026)
 - Keep Ubuntu on 24.04 (do not run do-release-upgrade)
 
 ## Not checked yet
-- The Sigma versions of all four rules have not been converted or tested
+- The Sigma versions of all five rules have not been converted or tested
 - The privilege escalation rule was tested with `find` only, not `vim` or `awk`
 - The suspicious Bash rule was tested with `bash` only, not `dash`
 - The account creation rule was tested with `useradd` and `usermod` only, not `adduser` or `gpasswd`
+- The port scan rule was tested with `nc` over IPv4 only, not IPv6 or `nmap`
+- The network audit rules loaded and worked, but have not been checked after a VM restart. The extra log volume was not measured
 - The VM backup copy matches the original but has not been test-started. It is on the same Mac disk
 
 ## Decisions
@@ -49,4 +54,4 @@
 - The unused soc-windows VM and the Windows installer have been removed
 
 ## Not started
-- Scenarios 5 (unusual network activity) and 6 (persistence), Python helper, demo
+- Scenario 6 (persistence), Python helper, demo

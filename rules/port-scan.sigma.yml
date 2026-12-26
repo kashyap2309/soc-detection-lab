@@ -1,0 +1,48 @@
+# Not converted or tested yet. The working rule is the Kibana one in port-scan.md.
+title: Outgoing Connection By A Logged-In User
+id: 65a6dac0-42f1-45f2-8454-bc490b002008
+name: outgoing_connection
+status: experimental
+description: One outgoing connection attempt, using the field names Filebeat's auditd module creates.
+author: Kashyap Patel
+date: 2026-12-26
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection:
+    event.dataset: auditd.log
+    auditd.log.record_type: SOCKADDR
+    auditd.log.saddr_fam:
+      - inet
+      - inet6
+  condition: selection
+level: informational
+---
+title: Many Ports Tried On One Address
+id: bb974375-b329-45db-a5fd-c0e9468d4db1
+status: experimental
+description: Fifteen or more different ports tried on one address from one machine within 6 minutes.
+author: Kashyap Patel
+date: 2026-12-26
+references:
+  - https://attack.mitre.org/techniques/T1046/
+correlation:
+  type: value_count
+  rules:
+    - outgoing_connection
+  group-by:
+    - host.name
+    - auditd.log.laddr
+  timespan: 6m
+  condition:
+    field: auditd.log.lport
+    gte: 15
+falsepositives:
+  - Approved security scans
+  - An administrator checking which ports are open
+  - Monitoring tools that check many services on one server
+level: medium
+tags:
+  - attack.discovery
+  - attack.t1046
