@@ -1,0 +1,30 @@
+# Not converted or tested yet. The working rule is the Kibana one in account-creation-sudo.md.
+# This version is broader: it finds any account added to sudo, not only a new one.
+title: Account Added To The Sudo Group
+id: 5a478697-df05-472c-a333-e195300bb281
+status: experimental
+description: An account was added to the sudo group. Check whether the account was created shortly before.
+author: Kashyap Patel
+date: 2026-12-26
+references:
+  - https://attack.mitre.org/techniques/T1136/001/
+  - https://attack.mitre.org/techniques/T1098/007/
+logsource:
+  product: linux
+  service: auth
+detection:
+  selection_process:
+    process.name:
+      - useradd
+      - usermod
+  selection_message:
+    message|contains: "to group 'sudo'"
+  condition: selection_process and selection_message
+falsepositives:
+  - An administrator gives a colleague admin rights during planned work
+  - Server setup tools that create admin accounts
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1136.001
+  - attack.t1098.007

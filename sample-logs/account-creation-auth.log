@@ -1,0 +1,23 @@
+2026-12-26T21:18:41.418198+00:00 soc-ubuntu sshd[1540]: Accepted password for kashyap from 192.168.64.1 port 49871 ssh2
+2026-12-26T21:18:41.421118+00:00 soc-ubuntu sshd[1540]: pam_unix(sshd:session): session opened for user kashyap(uid=1000) by kashyap(uid=0)
+2026-12-26T21:18:41.427388+00:00 soc-ubuntu systemd-logind[684]: New session 10 of user kashyap.
+2026-12-26T21:18:46.366625+00:00 soc-ubuntu sudo:  kashyap : TTY=pts/1 ; PWD=/home/kashyap ; USER=root ; COMMAND=/usr/sbin/useradd -m -s /bin/bash -c 'SOC lab test' labnormal
+2026-12-26T21:18:46.370332+00:00 soc-ubuntu sudo: pam_unix(sudo:session): session opened for user root(uid=0) by kashyap(uid=1000)
+2026-12-26T21:18:46.379890+00:00 soc-ubuntu useradd[1604]: new group: name=labnormal, GID=1001
+2026-12-26T21:18:46.380114+00:00 soc-ubuntu useradd[1604]: new user: name=labnormal, UID=1001, GID=1001, home=/home/labnormal, shell=/bin/bash, from=/dev/pts/2
+2026-12-26T21:18:46.393895+00:00 soc-ubuntu sudo: pam_unix(sudo:session): session closed for user root
+2026-12-26T21:18:51.408588+00:00 soc-ubuntu sudo:  kashyap : TTY=pts/1 ; PWD=/home/kashyap ; USER=root ; COMMAND=/usr/sbin/useradd -m -s /bin/bash -c 'SOC lab test' labadmin
+2026-12-26T21:18:51.409307+00:00 soc-ubuntu sudo: pam_unix(sudo:session): session opened for user root(uid=0) by kashyap(uid=1000)
+2026-12-26T21:18:51.426137+00:00 soc-ubuntu useradd[1615]: new group: name=labadmin, GID=1002
+2026-12-26T21:18:51.426304+00:00 soc-ubuntu useradd[1615]: new user: name=labadmin, UID=1002, GID=1002, home=/home/labadmin, shell=/bin/bash, from=/dev/pts/2
+2026-12-26T21:18:51.441208+00:00 soc-ubuntu sudo: pam_unix(sudo:session): session closed for user root
+2026-12-26T21:18:53.456229+00:00 soc-ubuntu sudo:  kashyap : TTY=pts/1 ; PWD=/home/kashyap ; USER=root ; COMMAND=/usr/sbin/usermod -aG sudo labadmin
+2026-12-26T21:18:53.456976+00:00 soc-ubuntu sudo: pam_unix(sudo:session): session opened for user root(uid=0) by kashyap(uid=1000)
+2026-12-26T21:18:53.470415+00:00 soc-ubuntu usermod[1627]: add 'labadmin' to group 'sudo'
+2026-12-26T21:18:53.470661+00:00 soc-ubuntu usermod[1627]: add 'labadmin' to shadow group 'sudo'
+2026-12-26T21:18:53.478622+00:00 soc-ubuntu sudo: pam_unix(sudo:session): session closed for user root
+2026-12-26T21:18:53.484511+00:00 soc-ubuntu sshd[1596]: Received disconnect from 192.168.64.1 port 49871:11: disconnected by user
+2026-12-26T21:18:53.484693+00:00 soc-ubuntu sshd[1596]: Disconnected from user kashyap 192.168.64.1 port 49871
+2026-12-26T21:18:53.484941+00:00 soc-ubuntu sshd[1540]: pam_unix(sshd:session): session closed for user kashyap
+2026-12-26T21:18:53.487279+00:00 soc-ubuntu systemd-logind[684]: Session 10 logged out. Waiting for processes to exit.
+2026-12-26T21:18:53.487701+00:00 soc-ubuntu systemd-logind[684]: Removed session 10.
