@@ -1,0 +1,13 @@
+2026-12-26T18:40:39.965407+00:00 soc-ubuntu sudo:  kashyap : TTY=pts/0 ; PWD=/home/kashyap ; USER=root ; COMMAND=/usr/bin/tee /etc/sudoers.d/labuser
+2026-12-26T18:40:39.982232+00:00 soc-ubuntu sudo:  kashyap : TTY=pts/0 ; PWD=/home/kashyap ; USER=root ; COMMAND=/usr/bin/chmod 440 /etc/sudoers.d/labuser
+2026-12-26T18:52:19.438003+00:00 soc-ubuntu sshd[1431]: Accepted password for labuser from 192.168.64.1 port 49551 ssh2
+2026-12-26T18:52:19.438790+00:00 soc-ubuntu sshd[1431]: pam_unix(sshd:session): session opened for user labuser(uid=1001) by labuser(uid=0)
+2026-12-26T18:52:19.443197+00:00 soc-ubuntu systemd-logind[686]: New session 8 of user labuser.
+2026-12-26T18:52:19.455175+00:00 soc-ubuntu (systemd): pam_unix(systemd-user:session): session opened for user labuser(uid=1001) by labuser(uid=0)
+2026-12-26T18:52:19.647164+00:00 soc-ubuntu sudo:  labuser : PWD=/home/labuser ; USER=root ; COMMAND=/usr/bin/find /etc/hostname -maxdepth 0
+2026-12-26T18:52:19.647360+00:00 soc-ubuntu sudo: pam_unix(sudo:session): session opened for user root(uid=0) by labuser(uid=1001)
+2026-12-26T18:52:24.666122+00:00 soc-ubuntu sudo:  labuser : PWD=/home/labuser ; USER=root ; COMMAND=/usr/bin/find /etc/hostname -maxdepth 0 -exec /bin/sh -c 'echo "After: I am $(whoami)"; id' ;
+2026-12-26T18:52:24.666640+00:00 soc-ubuntu sudo: pam_unix(sudo:session): session opened for user root(uid=0) by labuser(uid=1001)
+2026-12-26T18:52:24.676775+00:00 soc-ubuntu sshd[1502]: Disconnected from user labuser 192.168.64.1 port 49551
+2026-12-26T18:52:24.677966+00:00 soc-ubuntu sshd[1431]: pam_unix(sshd:session): session closed for user labuser
+2026-12-26T18:52:34.976541+00:00 soc-ubuntu (sd-pam): pam_unix(systemd-user:session): session closed for user labuser

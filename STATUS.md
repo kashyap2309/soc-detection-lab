@@ -17,20 +17,24 @@
 - Scenario 1, brute-force logins: test, rule, alert, investigation and report done (reports/01-ssh-brute-force.md)
 - Kibana rule "SSH brute-force: many failed logins from one address" is enabled and made an alert in testing. Exported to rules/ssh-brute-force.kibana.ndjson
 - Throwaway account `labuser` deleted from soc-ubuntu after the test (reported by Kashyap)
+- VM backup copy made while the VM was off: vms/soc-ubuntu-backup-2026-12-26.utm
+- Scenario 2, privilege escalation: test, rule, alert, investigation and report done (reports/02-privilege-escalation.md)
+- Kibana rule "Privilege escalation: root shell started by find, vim or awk" is enabled and made 1 High alert in testing. Exported to rules/privesc-root-shell.kibana.ndjson
+- `labuser` and its weak sudo rule deleted from soc-ubuntu after the test (checked from the command output)
 
 ## How to open Kibana
 - Start soc-ubuntu in UTM, then on the Mac run: ssh -L 5601:localhost:5601 kashyap@192.168.64.2
 - Keep that window open and go to http://localhost:5601 (user: elastic, password is in Kashyap's own notes)
 
 ## Next
-- Scenario 2: privilege escalation, in a new chat
-- Scenario 3: suspicious Bash commands, in its own chat after that
+- Scenario 3: suspicious Bash commands, in a new chat
 - At the end of the project: a plain-language interview guide that explains the whole lab (Kashyap asked for this on Dec 26, 2026)
 - Keep Ubuntu on 24.04 (do not run do-release-upgrade)
 
 ## Not checked yet
-- The Sigma version of the brute-force rule has not been converted or tested
-- No VM snapshot or copy has been made since the Elastic install
+- The Sigma versions of both rules have not been converted or tested
+- The privilege escalation rule was tested with `find` only, not `vim` or `awk`
+- The VM backup copy matches the original but has not been test-started. It is on the same Mac disk
 
 ## Decisions
 - Ubuntu only for now (decided Dec 25, 2026). Windows, Sysmon and the PowerShell scenario are out of this project; maybe a separate project later

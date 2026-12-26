@@ -1,0 +1,76 @@
+# Not converted or tested yet. The working rule is the Kibana one in privesc-root-shell.md.
+title: Shell-Capable Program Run As Root By A Logged-In User
+id: 5d7e2c1a-94b3-4f60-8a1e-c3f2b7d60912
+name: shell_capable_program_as_root
+status: experimental
+description: find, vim or awk run as root by someone who logged in as a normal user. Uses the field names Filebeat's auditd module creates.
+author: Kashyap Patel
+date: 2026-12-26
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection:
+    event.dataset: auditd.log
+    user.effective.id: '0'
+    process.executable:
+      - /usr/bin/find
+      - /usr/bin/vim.basic
+      - /usr/bin/mawk
+      - /usr/bin/gawk
+  root_login:
+    user.audit.id: '0'
+  condition: selection and not root_login
+level: informational
+---
+title: Shell Run As Root By A Logged-In User
+id: a2c96f3e-0b58-4d17-b6e4-71d8e5a9f034
+name: shell_as_root
+status: experimental
+description: A shell run as root by someone who logged in as a normal user.
+author: Kashyap Patel
+date: 2026-12-26
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection:
+    event.dataset: auditd.log
+    user.effective.id: '0'
+    process.executable:
+      - /usr/bin/dash
+      - /usr/bin/bash
+  root_login:
+    user.audit.id: '0'
+  condition: selection and not root_login
+level: informational
+---
+title: Root Shell Started By find, vim Or awk
+id: e81b4a75-6c2d-4b9f-9f03-2d5a8c7e1b46
+status: experimental
+description: The root shell's parent process is the find, vim or awk process that ran as root just before it.
+author: Kashyap Patel
+date: 2026-12-26
+references:
+  - https://attack.mitre.org/techniques/T1548/003/
+  - https://gtfobins.github.io/gtfobins/find/
+correlation:
+  type: temporal_ordered
+  rules:
+    - shell_capable_program_as_root
+    - shell_as_root
+  aliases:
+    parent_process:
+      shell_capable_program_as_root: process.pid
+      shell_as_root: process.parent.pid
+  group-by:
+    - parent_process
+  timespan: 5m
+falsepositives:
+  - An admin or script that uses find with -exec and a shell
+  - An admin who opens a shell from inside vim
+  - Software installs that run find or awk with a shell
+level: high
+tags:
+  - attack.privilege-escalation
+  - attack.t1548.003
