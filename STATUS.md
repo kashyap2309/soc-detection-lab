@@ -47,7 +47,6 @@
 - Keep that window open and go to http://localhost:5601 (user: elastic, password is in Kashyap's own notes)
 
 ## Next
-- Add the project to LinkedIn and the resume
 - When the video is picked up again: rehearse the brute-force test, then record it
 - Keep Ubuntu on 24.04 (do not run do-release-upgrade)
 
