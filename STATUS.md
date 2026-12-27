@@ -39,16 +39,16 @@
 - Architecture diagram done: docs/architecture.svg (and .png)
 - Setup guide done: docs/vm-setup.md (new) and docs/elastic-setup.md (now has the real commands)
 - README written. Sysmon removed from the README and the GitHub repo description
-- Interview guide written as a private document, kept out of this repo on purpose
-- Demo video script written as a private document. The video is not recorded yet
+- Demo video script written. Recording is on hold (Kashyap's choice, Dec 26, 2026)
+- Final check done on Dec 26, 2026: no passwords, keys, email addresses or public IP addresses found in the files or screenshots. All links between files work, the test scripts pass a syntax check, and the login checker gives the expected results
 
 ## How to open Kibana
 - Start soc-ubuntu in UTM, then on the Mac run: ssh -L 5601:localhost:5601 kashyap@192.168.64.2
 - Keep that window open and go to http://localhost:5601 (user: elastic, password is in Kashyap's own notes)
 
 ## Next
-- Rehearse the brute-force test for the video, then record it
-- Final check for private details, then Kashyap decides whether to make the repo public
+- Kashyap decides whether to make the repo public
+- When the video is picked up again: rehearse the brute-force test, then record it
 - Keep Ubuntu on 24.04 (do not run do-release-upgrade)
 
 ## Not checked yet
@@ -72,5 +72,5 @@
 - Suspicious Bash commands replaces the PowerShell scenario (confirmed Dec 26, 2026)
 - The unused soc-windows VM and the Windows installer have been removed
 
-## Not started
+## On hold
 - Recording the demo video
