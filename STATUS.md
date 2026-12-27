@@ -17,7 +17,7 @@
 - Scenario 1, brute-force logins: test, rule, alert, investigation and report done (reports/01-ssh-brute-force.md)
 - Kibana rule "SSH brute-force: many failed logins from one address" is enabled and made an alert in testing. Exported to rules/ssh-brute-force.kibana.ndjson
 - Throwaway account `labuser` deleted from soc-ubuntu after the test (reported by Kashyap)
-- VM backup copy made while the VM was off: vms/soc-ubuntu-backup-2026-12-26.utm
+- First VM backup copy made while the VM was off: vms/soc-ubuntu-backup-2026-12-26.utm. Its disk was last written at 11:32 on Dec 26, 2026, before scenario 2, so it is older than the current VM
 - Scenario 2, privilege escalation: test, rule, alert, investigation and report done (reports/02-privilege-escalation.md)
 - Kibana rule "Privilege escalation: root shell started by find, vim or awk" is enabled and made 1 High alert in testing. Exported to rules/privesc-root-shell.kibana.ndjson
 - `labuser` and its weak sudo rule deleted from soc-ubuntu after the test (checked from the command output)
@@ -41,15 +41,24 @@
 - README written. Sysmon removed from the README and the GitHub repo description
 - Demo video script written. Recording is on hold (Kashyap's choice, Dec 26, 2026)
 - Final check done on Dec 26, 2026: no passwords, keys, email addresses or public IP addresses found in the files or screenshots. All links between files work, the test scripts pass a syntax check, and the login checker gives the expected results
+- New VM backup copy made on Dec 26, 2026 while the VM was off, after all six scenarios: vms/soc-ubuntu-backup-2026-12-26-final.utm. Its disk file matched the VM's by checksum when it was made
+- Project files copied into one folder on the Mac: Documents/SOC-Lab-Project (this repo, resume, interview guide, video script and all 42 screenshots). The VM is not in it. The originals were left in place
+- GitHub profile page published on Dec 26, 2026: github.com/kashyap2309 (repo kashyap2309/kashyap2309)
 
 ## How to open Kibana
 - Start soc-ubuntu in UTM, then on the Mac run: ssh -L 5601:localhost:5601 kashyap@192.168.64.2
 - Keep that window open and go to http://localhost:5601 (user: elastic, password is in Kashyap's own notes)
 
 ## Next
-- Wrap-up in a new chat: GitHub profile page, project files in one folder, VM backup check, then removing UTM and the VMs (after the demo video)
+Two things are pending:
+1. Record the demo video
+2. After the video, put a VM backup on Kashyap's external hard drive
+
+Notes:
+- Remove UTM and the VMs only after both are done and the backup has been test-started
+- The OverTheWire Bandit games and edits to that repo will be a separate project
 - Sigma conversion is skipped (decided Dec 26, 2026)
-- When the video is picked up again: rehearse the brute-force test, then record it
+- Before recording: rehearse the brute-force test, then record it
 - Keep Ubuntu on 24.04 (do not run do-release-upgrade)
 
 ## Not checked yet
@@ -61,7 +70,7 @@
 - The persistence rule was tested with a file in /etc/cron.d only, not crontab or systemd files. SSH keys and shell startup files are not watched
 - scripts/persistence-test.sh was fixed after its last run, so it no longer shows job lines from an earlier run. The fixed version has only had a syntax check
 - The extra log volume from the network audit rules was not measured
-- The VM backup copy matches the original but has not been test-started. It is on the same Mac disk
+- Neither VM backup copy has been test-started. Both are on the same Mac disk as the VM, so they would not survive a disk failure
 
 - The login checker was only run on the Mac with Python 3.9.6, not on soc-ubuntu or on a full-size log
 
