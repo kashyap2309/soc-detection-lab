@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="t d" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">SOC detection lab architecture</title>
+<desc id="d">Test scripts on the Mac act on an Ubuntu virtual machine over SSH. auditd and Ubuntu write logs, Filebeat sends them to Elasticsearch, and six Kibana rules search them and raise alerts. The analyst opens Kibana from the Mac through an SSH tunnel. Copies of the login logs are checked on the Mac by a Python script.</desc>
+<defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#465463"/></marker></defs>
+<rect width="1200" height="720" fill="#ffffff"/>
+<rect x="20" y="20" width="1160" height="680" rx="16" fill="#f5f7f9" stroke="#b8c2cc" stroke-width="1.5"/>
+<text x="48" y="58" font-size="20" font-weight="600" fill="#1b2530">MacBook Air M3 (macOS)</text>
+<text x="48" y="82" text-anchor="start" font-size="14" fill="#465463">192.168.64.1 on the lab network</text>
+<rect x="430" y="50" width="720" height="470" rx="14" fill="#ffffff" stroke="#8795a3" stroke-width="1.5"/>
+<text x="458" y="86" font-size="20" font-weight="600" fill="#1b2530">soc-ubuntu: Ubuntu Server 24.04 VM in UTM</text>
+<text x="458" y="110" text-anchor="start" font-size="14" fill="#465463">192.168.64.2, 4 cores, 6 GB memory</text>
+<rect x="48" y="150" width="220" height="100" rx="10" fill="#fdf0e1" stroke="#cf8a3a" stroke-width="1.5"/>
+<text x="158.0" y="196" text-anchor="middle" font-size="17" font-weight="600" fill="#1b2530">Test scripts</text>
+<text x="158.0" y="218" text-anchor="middle" font-size="14" fill="#465463">6 safe attack tests</text>
+<rect x="460" y="150" width="180" height="100" rx="10" fill="#fdf0e1" stroke="#cf8a3a" stroke-width="1.5"/>
+<text x="550.0" y="186" text-anchor="middle" font-size="17" font-weight="600" fill="#1b2530">Linux activity</text>
+<text x="550.0" y="208" text-anchor="middle" font-size="14" fill="#465463">logins, commands,</text>
+<text x="550.0" y="228" text-anchor="middle" font-size="14" fill="#465463">file changes</text>
+<rect x="710" y="150" width="180" height="100" rx="10" fill="#e6f0fa" stroke="#5b8fc4" stroke-width="1.5"/>
+<text x="800.0" y="186" text-anchor="middle" font-size="17" font-weight="600" fill="#1b2530">Log files</text>
+<text x="800.0" y="208" text-anchor="middle" font-size="14" fill="#465463">auditd, auth.log,</text>
+<text x="800.0" y="228" text-anchor="middle" font-size="14" fill="#465463">syslog</text>
+<rect x="960" y="150" width="160" height="100" rx="10" fill="#e6f0fa" stroke="#5b8fc4" stroke-width="1.5"/>
+<text x="1040.0" y="196" text-anchor="middle" font-size="17" font-weight="600" fill="#1b2530">Filebeat</text>
+<text x="1040.0" y="218" text-anchor="middle" font-size="14" fill="#465463">sends the logs</text>
+<rect x="960" y="360" width="160" height="100" rx="10" fill="#e6f0fa" stroke="#5b8fc4" stroke-width="1.5"/>
+<text x="1040.0" y="406" text-anchor="middle" font-size="17" font-weight="600" fill="#1b2530">Elasticsearch</text>
+<text x="1040.0" y="428" text-anchor="middle" font-size="14" fill="#465463">stores the logs</text>
+<rect x="460" y="320" width="430" height="170" rx="12" fill="#f7fbf9" stroke="#4f9d76" stroke-width="1.5"/>
+<text x="480" y="347" font-size="17" font-weight="600" fill="#1b2530">Kibana</text>
+<rect x="690" y="365" width="180" height="95" rx="10" fill="#e5f4ec" stroke="#4f9d76" stroke-width="1.5"/>
+<text x="780.0" y="408.5" text-anchor="middle" font-size="17" font-weight="600" fill="#1b2530">6 rules</text>
+<text x="780.0" y="430.5" text-anchor="middle" font-size="14" fill="#465463">search the logs</text>
+<rect x="480" y="365" width="150" height="95" rx="10" fill="#e5f4ec" stroke="#4f9d76" stroke-width="1.5"/>
+<text x="555.0" y="408.5" text-anchor="middle" font-size="17" font-weight="600" fill="#1b2530">Alerts</text>
+<text x="555.0" y="430.5" text-anchor="middle" font-size="14" fill="#465463">Medium or High</text>
+<rect x="48" y="362" width="220" height="100" rx="10" fill="#e5f4ec" stroke="#4f9d76" stroke-width="1.5"/>
+<text x="158.0" y="398" text-anchor="middle" font-size="17" font-weight="600" fill="#1b2530">Browser</text>
+<text x="158.0" y="420" text-anchor="middle" font-size="14" fill="#465463">investigate the alerts</text>
+<text x="158.0" y="440" text-anchor="middle" font-size="14" fill="#465463">at localhost:5601</text>
+<rect x="930" y="580" width="220" height="90" rx="10" fill="#e6f0fa" stroke="#5b8fc4" stroke-width="1.5"/>
+<text x="1040.0" y="621" text-anchor="middle" font-size="17" font-weight="600" fill="#1b2530">Sample logs</text>
+<text x="1040.0" y="643" text-anchor="middle" font-size="14" fill="#465463">copies of the real logs</text>
+<rect x="620" y="580" width="220" height="90" rx="10" fill="#e5f4ec" stroke="#4f9d76" stroke-width="1.5"/>
+<text x="730.0" y="621" text-anchor="middle" font-size="17" font-weight="600" fill="#1b2530">login_checker.py</text>
+<text x="730.0" y="643" text-anchor="middle" font-size="14" fill="#465463">failures, then a login?</text>
+<path d="M268 200H458" fill="none" stroke="#465463" stroke-width="2" marker-end="url(#h)"/>
+<text x="349" y="190" text-anchor="middle" font-size="14" fill="#465463">SSH, port 22</text>
+<path d="M640 200H708" fill="none" stroke="#465463" stroke-width="2" marker-end="url(#h)"/>
+<path d="M890 200H958" fill="none" stroke="#465463" stroke-width="2" marker-end="url(#h)"/>
+<path d="M1040 250V358" fill="none" stroke="#465463" stroke-width="2" marker-end="url(#h)"/>
+<text x="1030" y="310" text-anchor="end" font-size="14" fill="#465463">HTTPS, port 9200</text>
+<path d="M960 412H872" fill="none" stroke="#465463" stroke-width="2" marker-end="url(#h)"/>
+<path d="M690 412H632" fill="none" stroke="#465463" stroke-width="2" marker-end="url(#h)"/>
+<path d="M268 412H458" fill="none" stroke="#465463" stroke-width="2" marker-end="url(#h)"/>
+<text x="349" y="402" text-anchor="middle" font-size="14" fill="#465463">SSH tunnel</text>
+<path d="M1040 520V578" fill="none" stroke="#465463" stroke-width="2" marker-end="url(#h)"/>
+<text x="1030" y="555" text-anchor="end" font-size="14" fill="#465463">copied from the VM</text>
+<path d="M930 625H842" fill="none" stroke="#465463" stroke-width="2" marker-end="url(#h)"/>
+<rect x="48" y="580" width="18" height="18" rx="4" fill="#fdf0e1" stroke="#cf8a3a" stroke-width="1.5"/>
+<text x="76" y="594" text-anchor="start" font-size="14" fill="#465463">Test activity</text>
+<rect x="48" y="612" width="18" height="18" rx="4" fill="#e6f0fa" stroke="#5b8fc4" stroke-width="1.5"/>
+<text x="76" y="626" text-anchor="start" font-size="14" fill="#465463">Logs</text>
+<rect x="48" y="644" width="18" height="18" rx="4" fill="#e5f4ec" stroke="#4f9d76" stroke-width="1.5"/>
+<text x="76" y="658" text-anchor="start" font-size="14" fill="#465463">Detection and investigation</text>
+</svg>

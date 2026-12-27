@@ -16,11 +16,56 @@ All of these run inside the one VM.
 | auditd | Ubuntu package | Records commands and changes to key files |
 
 ## Install steps
-1. Add Elastic's signing key and the 9.x apt repository.
-2. Install Elasticsearch. Copy `configs/elasticsearch/heap.options` to `/etc/elasticsearch/jvm.options.d/`, then start it.
-3. Install Kibana, connect it with `kibana-setup` and an enrollment token, add encryption keys with `kibana-encryption-keys generate`, then start it.
-4. Install auditd. Copy `configs/auditd/soc-lab.rules` and `configs/auditd/soc-lab-network.rules` to `/etc/audit/rules.d/`, then run `sudo augenrules --load`.
-5. Install Filebeat. Copy `configs/filebeat/filebeat.yml` to `/etc/filebeat/`, store the password with `sudo filebeat keystore add ES_PWD`, run `sudo filebeat setup`, then start it.
+Build the VM first: [VM setup](vm-setup.md). Run these commands in the VM, except where it says Mac.
+
+I created the settings files by pasting them in. The `scp` and `install` commands below do the same job from this project's `configs` folder, but I have not run them.
+
+**1. Copy the settings files.** On the Mac, from the project folder:
+
+    scp -r configs kashyap@192.168.64.2:~/
+
+**2. Add Elastic's signing key and download list.**
+
+    curl -fsSL https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo gpg --dearmor -o /usr/share/keyrings/elasticsearch-keyring.gpg
+    echo "deb [signed-by=/usr/share/keyrings/elasticsearch-keyring.gpg] https://artifacts.elastic.co/packages/9.x/apt stable main" | sudo tee /etc/apt/sources.list.d/elastic-9.x.list
+
+**3. Install Elasticsearch.** It prints a password for the `elastic` user. Save it in a password manager.
+
+    sudo apt-get update && sudo apt-get install -y elasticsearch=9.6.0
+    sudo install -m 644 ~/configs/elasticsearch/heap.options /etc/elasticsearch/jvm.options.d/heap.options
+    sudo systemctl daemon-reload && sudo systemctl enable --now elasticsearch
+
+Check it. The answer should include `"number" : "9.6.0"`:
+
+    sudo curl --cacert /etc/elasticsearch/certs/http_ca.crt -u elastic https://localhost:9200
+
+**4. Install Kibana.** Run the encryption keys command only once.
+
+    sudo apt-get install -y kibana=9.6.0
+    sudo /usr/share/kibana/bin/kibana-setup --enrollment-token "$(sudo /usr/share/elasticsearch/bin/elasticsearch-create-enrollment-token -s kibana)"
+    sudo /usr/share/kibana/bin/kibana-encryption-keys generate -q | sudo tee -a /etc/kibana/kibana.yml > /dev/null
+    sudo systemctl enable --now kibana
+
+**5. Install auditd and load the rules.** The last command should print 13.
+
+    sudo apt-get install -y auditd
+    sudo install -m 640 ~/configs/auditd/soc-lab.rules ~/configs/auditd/soc-lab-network.rules /etc/audit/rules.d/
+    sudo augenrules --load
+    sudo auditctl -l | wc -l
+
+**6. Install Filebeat.** Paste the `elastic` password when `keystore add` asks for it.
+
+    sudo apt-get install -y filebeat=9.6.0
+    sudo install -m 600 ~/configs/filebeat/filebeat.yml /etc/filebeat/filebeat.yml
+    sudo filebeat keystore create
+    sudo filebeat keystore add ES_PWD
+    sudo filebeat test config; sudo filebeat test output
+    sudo filebeat setup
+    sudo systemctl enable --now filebeat
+
+**7. Check that all four are running.** It should print `active` four times.
+
+    systemctl is-active elasticsearch kibana auditd filebeat
 
 ## Open Kibana from the Mac
 Kibana only listens inside the VM, so use an SSH tunnel and keep its window open:

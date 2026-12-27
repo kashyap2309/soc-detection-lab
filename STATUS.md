@@ -36,13 +36,19 @@
 - All 13 audit rules, including the network ones, and all four services were active after a VM start (checked Dec 26, 2026)
 - Python helper: scripts/login_checker.py warns when an SSH login works after 5 or more failures in 10 minutes. Gave the expected results on all six login logs and on a made-up test log (tests/made-up-auth.log). Guide and limits: docs/login-checker.md
 
+- Architecture diagram done: docs/architecture.svg (and .png)
+- Setup guide done: docs/vm-setup.md (new) and docs/elastic-setup.md (now has the real commands)
+- README written. Sysmon removed from the README and the GitHub repo description
+- Interview guide written as a private document, kept out of this repo on purpose
+- Demo video script written as a private document. The video is not recorded yet
+
 ## How to open Kibana
 - Start soc-ubuntu in UTM, then on the Mac run: ssh -L 5601:localhost:5601 kashyap@192.168.64.2
 - Keep that window open and go to http://localhost:5601 (user: elastic, password is in Kashyap's own notes)
 
 ## Next
-- Docs and demo, in a new chat (chat 10): architecture diagram, setup guide check, README, demo video. All six scenarios and the Python helper are done
-- At the end of the project: a plain-language interview guide that explains the whole lab (Kashyap asked for this on Dec 26, 2026)
+- Rehearse the brute-force test for the video, then record it
+- Final check for private details, then Kashyap decides whether to make the repo public
 - Keep Ubuntu on 24.04 (do not run do-release-upgrade)
 
 ## Not checked yet
@@ -58,10 +64,13 @@
 
 - The login checker was only run on the Mac with Python 3.9.6, not on soc-ubuntu or on a full-size log
 
+- The setup guide has not been followed from start to finish on a new VM. Its `scp` and `install` copy commands have not been run
+- The brute-force test has not been run since `labuser` was deleted, so the live alert for the video is not proven
+
 ## Decisions
 - Ubuntu only for now (decided Dec 25, 2026). Windows, Sysmon and the PowerShell scenario are out of this project; maybe a separate project later
 - Suspicious Bash commands replaces the PowerShell scenario (confirmed Dec 26, 2026)
 - The unused soc-windows VM and the Windows installer have been removed
 
 ## Not started
-- Architecture diagram, demo video, interview guide
+- Recording the demo video
