@@ -1,0 +1,18 @@
+2026-01-01T10:00:00.000000+00:00 test-host sshd[4001]: Failed password for four from 192.0.2.1 port 4001 ssh2
+2026-01-01T10:00:01.000000+00:00 test-host sshd[4002]: Failed password for four from 192.0.2.1 port 4002 ssh2
+2026-01-01T10:00:02.000000+00:00 test-host sshd[4003]: Failed password for four from 192.0.2.1 port 4003 ssh2
+2026-01-01T10:00:03.000000+00:00 test-host sshd[4004]: Failed password for four from 192.0.2.1 port 4004 ssh2
+2026-01-01T10:00:30.000000+00:00 test-host sshd[4005]: Accepted password for four from 192.0.2.1 port 4005 ssh2
+2026-01-01T11:00:00.000000+00:00 test-host sshd[4010]: Failed password for slow from 192.0.2.2 port 4010 ssh2
+2026-01-01T11:00:01.000000+00:00 test-host sshd[4011]: Failed password for slow from 192.0.2.2 port 4011 ssh2
+2026-01-01T11:00:02.000000+00:00 test-host sshd[4012]: Failed password for slow from 192.0.2.2 port 4012 ssh2
+2026-01-01T11:00:03.000000+00:00 test-host sshd[4013]: Failed password for slow from 192.0.2.2 port 4013 ssh2
+2026-01-01T11:00:04.000000+00:00 test-host sshd[4014]: Failed password for slow from 192.0.2.2 port 4014 ssh2
+2026-01-01T11:20:00.000000+00:00 test-host sshd[4016]: Accepted password for slow from 192.0.2.2 port 4016 ssh2
+2026-01-01T12:00:00.000000+00:00 test-host sshd[4020]: Failed password for five from 192.0.2.3 port 4020 ssh2
+2026-01-01T12:00:01.000000+00:00 test-host sshd[4021]: Failed password for five from 192.0.2.3 port 4021 ssh2
+2026-01-01T12:00:02.000000+00:00 test-host sshd[4022]: Failed password for five from 192.0.2.3 port 4022 ssh2
+2026-01-01T12:00:03.000000+00:00 test-host sshd[4023]: Failed password for five from 192.0.2.3 port 4023 ssh2
+2026-01-01T12:00:04.000000+00:00 test-host sshd[4024]: Failed password for five from 192.0.2.3 port 4024 ssh2
+2026-01-01T12:00:30.000000+00:00 test-host sshd[4026]: Accepted password for five from 192.0.2.3 port 4026 ssh2
+2026-01-01T13:00:00.000000+00:00 test-host sudo:  analyst : TTY=pts/0 ; PWD=/home/analyst ; USER=root ; COMMAND=/usr/bin/grep 'Failed password' /var/log/auth.log

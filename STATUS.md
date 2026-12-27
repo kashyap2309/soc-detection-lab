@@ -34,14 +34,14 @@
 - Kibana rule "Persistence: cron or systemd file changed by hand" is enabled and made 1 Medium alert in testing, with no duplicates. Exported to rules/persistence-cron-systemd.kibana.ndjson
 - Test job, test package and log copies deleted from soc-ubuntu after the test (checked from the command output)
 - All 13 audit rules, including the network ones, and all four services were active after a VM start (checked Dec 26, 2026)
+- Python helper: scripts/login_checker.py warns when an SSH login works after 5 or more failures in 10 minutes. Gave the expected results on all six login logs and on a made-up test log (tests/made-up-auth.log). Guide and limits: docs/login-checker.md
 
 ## How to open Kibana
 - Start soc-ubuntu in UTM, then on the Mac run: ssh -L 5601:localhost:5601 kashyap@192.168.64.2
 - Keep that window open and go to http://localhost:5601 (user: elastic, password is in Kashyap's own notes)
 
 ## Next
-- Python helper, in a new chat (chat 9). All six scenarios are done
-- After that: docs and demo (chat 10)
+- Docs and demo, in a new chat (chat 10): architecture diagram, setup guide check, README, demo video. All six scenarios and the Python helper are done
 - At the end of the project: a plain-language interview guide that explains the whole lab (Kashyap asked for this on Dec 26, 2026)
 - Keep Ubuntu on 24.04 (do not run do-release-upgrade)
 
@@ -56,10 +56,12 @@
 - The extra log volume from the network audit rules was not measured
 - The VM backup copy matches the original but has not been test-started. It is on the same Mac disk
 
+- The login checker was only run on the Mac with Python 3.9.6, not on soc-ubuntu or on a full-size log
+
 ## Decisions
 - Ubuntu only for now (decided Dec 25, 2026). Windows, Sysmon and the PowerShell scenario are out of this project; maybe a separate project later
 - Suspicious Bash commands replaces the PowerShell scenario (confirmed Dec 26, 2026)
 - The unused soc-windows VM and the Windows installer have been removed
 
 ## Not started
-- Python helper, demo
+- Architecture diagram, demo video, interview guide
