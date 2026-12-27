@@ -30,22 +30,30 @@
 - Scenario 5, unusual network activity: test, rule, alert, investigation and report done (reports/05-unusual-network-activity.md)
 - Kibana rule "Network scan: many ports tried on one address" is enabled and made 1 Medium alert in testing, with no duplicates. Exported to rules/port-scan.kibana.ndjson
 
+- Scenario 6, persistence: test, rule, alert, investigation and report done (reports/06-persistence.md). No new logging was needed
+- Kibana rule "Persistence: cron or systemd file changed by hand" is enabled and made 1 Medium alert in testing, with no duplicates. Exported to rules/persistence-cron-systemd.kibana.ndjson
+- Test job, test package and log copies deleted from soc-ubuntu after the test (checked from the command output)
+- All 13 audit rules, including the network ones, and all four services were active after a VM start (checked Dec 26, 2026)
+
 ## How to open Kibana
 - Start soc-ubuntu in UTM, then on the Mac run: ssh -L 5601:localhost:5601 kashyap@192.168.64.2
 - Keep that window open and go to http://localhost:5601 (user: elastic, password is in Kashyap's own notes)
 
 ## Next
-- Scenario 6: persistence, in a new chat. The audit rules already watch cron and /etc/systemd/system, but not SSH keys or shell startup files, so check what the chosen test needs first
+- Python helper, in a new chat (chat 9). All six scenarios are done
+- After that: docs and demo (chat 10)
 - At the end of the project: a plain-language interview guide that explains the whole lab (Kashyap asked for this on Dec 26, 2026)
 - Keep Ubuntu on 24.04 (do not run do-release-upgrade)
 
 ## Not checked yet
-- The Sigma versions of all five rules have not been converted or tested
+- The Sigma versions of all six rules have not been converted or tested
 - The privilege escalation rule was tested with `find` only, not `vim` or `awk`
 - The suspicious Bash rule was tested with `bash` only, not `dash`
 - The account creation rule was tested with `useradd` and `usermod` only, not `adduser` or `gpasswd`
 - The port scan rule was tested with `nc` over IPv4 only, not IPv6 or `nmap`
-- The network audit rules loaded and worked, but have not been checked after a VM restart. The extra log volume was not measured
+- The persistence rule was tested with a file in /etc/cron.d only, not crontab or systemd files. SSH keys and shell startup files are not watched
+- scripts/persistence-test.sh was fixed after its last run, so it no longer shows job lines from an earlier run. The fixed version has only had a syntax check
+- The extra log volume from the network audit rules was not measured
 - The VM backup copy matches the original but has not been test-started. It is on the same Mac disk
 
 ## Decisions
@@ -54,4 +62,4 @@
 - The unused soc-windows VM and the Windows installer have been removed
 
 ## Not started
-- Scenario 6 (persistence), Python helper, demo
+- Python helper, demo

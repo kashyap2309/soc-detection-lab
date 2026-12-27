@@ -1,0 +1,30 @@
+# Not converted or tested yet. The working rule is the Kibana one in persistence-cron-systemd.md.
+# This version is broader: it also matches deleted files, because it does not look at the file record.
+title: Cron Or Systemd File Changed Outside The Package Manager
+id: 152ecfad-6c48-4b88-92b0-bd4824aea418
+status: experimental
+description: A program other than dpkg changed a file in a cron or systemd folder watched by auditd.
+author: Kashyap Patel
+date: 2026-12-26
+references:
+  - https://attack.mitre.org/techniques/T1053/003/
+  - https://attack.mitre.org/techniques/T1543/002/
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection:
+    type: SYSCALL
+    key: persistence
+  filter_package_manager:
+    exe: /usr/bin/dpkg
+  condition: selection and not filter_package_manager
+falsepositives:
+  - An administrator adds or edits a scheduled job or service
+  - systemctl enable and disable, which add and remove links in /etc/systemd/system
+  - Snap and other tools that write their own service files
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1053.003
+  - attack.t1543.002

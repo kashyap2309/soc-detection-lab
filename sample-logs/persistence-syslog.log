@@ -1,0 +1,4 @@
+2026-12-27T00:53:01.791918+00:00 soc-ubuntu CRON[1785]: (root) CMD (/usr/bin/logger -t soc-lab-persist "SOC lab persistence test")
+2026-12-27T00:53:01.794950+00:00 soc-ubuntu soc-lab-persist: SOC lab persistence test
+2026-12-27T00:54:01.814097+00:00 soc-ubuntu CRON[1792]: (root) CMD (/usr/bin/logger -t soc-lab-persist "SOC lab persistence test")
+2026-12-27T00:54:01.814271+00:00 soc-ubuntu soc-lab-persist: SOC lab persistence test

@@ -1,0 +1,21 @@
+2026-12-27T00:52:15.621132+00:00 soc-ubuntu sshd[1694]: Accepted password for kashyap from 192.168.64.1 port 50280 ssh2
+2026-12-27T00:52:15.622175+00:00 soc-ubuntu sshd[1694]: pam_unix(sshd:session): session opened for user kashyap(uid=1000) by kashyap(uid=0)
+2026-12-27T00:52:15.625303+00:00 soc-ubuntu systemd-logind[708]: New session 23 of user kashyap.
+2026-12-27T00:52:19.874086+00:00 soc-ubuntu sudo:  kashyap : TTY=pts/1 ; PWD=/home/kashyap ; USER=root ; COMMAND=/usr/bin/dpkg -i /tmp/tmp.eMyA98V8EN/soc-lab-normal.deb
+2026-12-27T00:52:19.874604+00:00 soc-ubuntu sudo: pam_unix(sudo:session): session opened for user root(uid=0) by kashyap(uid=1000)
+2026-12-27T00:52:19.969974+00:00 soc-ubuntu sudo: pam_unix(sudo:session): session closed for user root
+2026-12-27T00:52:24.983263+00:00 soc-ubuntu sudo:  kashyap : TTY=pts/1 ; PWD=/home/kashyap ; USER=root ; COMMAND=/usr/bin/tee /etc/cron.d/soc-lab-persist
+2026-12-27T00:52:24.984029+00:00 soc-ubuntu sudo: pam_unix(sudo:session): session opened for user root(uid=0) by kashyap(uid=1000)
+2026-12-27T00:52:24.986735+00:00 soc-ubuntu sudo: pam_unix(sudo:session): session closed for user root
+2026-12-27T00:52:24.997373+00:00 soc-ubuntu sudo:  kashyap : TTY=pts/1 ; PWD=/home/kashyap ; USER=root ; COMMAND=/usr/bin/journalctl -q -t soc-lab-persist --since -3min --no-pager
+2026-12-27T00:52:24.998036+00:00 soc-ubuntu sudo: pam_unix(sudo:session): session opened for user root(uid=0) by kashyap(uid=1000)
+2026-12-27T00:52:25.004792+00:00 soc-ubuntu sudo: pam_unix(sudo:session): session closed for user root
+2026-12-27T00:52:25.007550+00:00 soc-ubuntu sshd[1741]: Received disconnect from 192.168.64.1 port 50280:11: disconnected by user
+2026-12-27T00:52:25.007689+00:00 soc-ubuntu sshd[1741]: Disconnected from user kashyap 192.168.64.1 port 50280
+2026-12-27T00:52:25.007964+00:00 soc-ubuntu sshd[1694]: pam_unix(sshd:session): session closed for user kashyap
+2026-12-27T00:52:25.011006+00:00 soc-ubuntu systemd-logind[708]: Session 23 logged out. Waiting for processes to exit.
+2026-12-27T00:52:25.011662+00:00 soc-ubuntu systemd-logind[708]: Removed session 23.
+2026-12-27T00:53:01.791165+00:00 soc-ubuntu CRON[1784]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-27T00:53:01.795521+00:00 soc-ubuntu CRON[1784]: pam_unix(cron:session): session closed for user root
+2026-12-27T00:54:01.807910+00:00 soc-ubuntu CRON[1789]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-27T00:54:01.814397+00:00 soc-ubuntu CRON[1789]: pam_unix(cron:session): session closed for user root
